@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authors</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body>
+    <%- include('partials/navbar.ejs') %>
+        <h1> All Authors </h1>
+
+        <% for (let i of authors) {%>
+            <a a href="/updateAuthor?authorId=<%= i.authorId %>">Update</a>
+            <a a href="/deleteAuthor?authorId=<%= i.authorId %>">Delete</a>
+            <%= i.firstName %>
+                <%= i.lastName %> <br>
+                    <% } %>
+
+        <a href="/addAuthor" class="btn btn-primary">
+            Add Author
+        </a>
+        
+</body>
+
+</html>

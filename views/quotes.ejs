@@ -1,0 +1,76 @@
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body>
+    <%- include('partials/navbar.ejs') %>
+        <div class="container">
+            <% for (let i of rows) {%>
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <blockquote class="blockquote mb-0">
+                            <p>
+                                <%= i.quote %>
+                            </p>
+                            <footer class="blockquote-footer">
+                                <a href="/updateQuote?quoteId=<%= i.quoteId %>" class="btn btn-primary">
+                                    Update Quote
+                                </a>
+                                <a href="/deleteQuote?quoteId=<%= i.quoteId %>" class="btn btn-primary">
+                                    Delete Quote
+                                </a>
+                                
+                                <br> <%= i.firstName %>
+                                        <%= i.lastName %>
+                            </footer>
+                        </blockquote>
+                    </div>
+                </div>
+                <% } %>
+        </div>
+
+        <!-- <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+            Launch demo modal
+        </button> -->
+
+        <!-- Modal -->
+        <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="authorName">Modal title</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <img id="authorPicture" width="300">
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            let authorLinks = document.querySelectorAll(".authorNames")
+            for (let i of authorLinks) {
+                i.addEventListener("click", function (event) {
+                    event.preventDefault()
+                    getAuthorInfo.call(this)
+                })
+            }
+            async function getAuthorInfo() {
+                let authorId = this.getAttribute("authorId")
+                // console.log(authorId)
+                let url = "/api/author/" + authorId;
+                let response = await fetch(url);
+                let data = await response.json()
+                document.querySelector("#authorName").textContent = data[0].firstName + " " + data[0].lastName
+                console.log(data[0])
+                document.querySelector("#authorPicture").src = data[0].portrait
+            }
+        </script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

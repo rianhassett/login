@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Quote</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body>
+    <h1> Update Quote </h1>
+
+    <form action="/updateQuote?quoteId=<%= quoteInfo[0].quoteId %>" method="POST">
+        Author:
+        <select name="authorId" value="<%=authors[0].authorId%>">
+            <% for (let i of authors) { %>
+                <option value="<%=i.authorId%>">
+                    <%= i.firstName %> <%= i.lastName %>
+                </option>
+            <% } %>
+        </select>
+        <br>
+        Category:
+        <select name="category" value="<%=quoteInfo[0].category%>">
+            <% for (let category of categories) { %>
+                <option value="<%=category.category%>">
+                    <%= category.category %>
+                </option>
+            <% } %>
+        </select>
+        <br>
+        Quote:
+        <input name="quote" type="text" value="<%=quoteInfo[0].quote%>">
+        <br>
+        Likes:
+        <input name="likes" type="number" value="<%=quoteInfo[0].likes%>">
+        <br>
+        <button type="submit">Submit</button>
+    </form>
+</body>
+
+</html>

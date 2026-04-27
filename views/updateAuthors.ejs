@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update author</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body>
+    <h1> Update Author </h1>
+
+    <form action='/updateAuthor' method="POST">
+        <input type="hidden" name="authorId" value="<%= authorInfo[0].authorId %>">
+        First Name:
+        <input type="text" name="firstName" value="<%= authorInfo[0].firstName %>">
+        <br>
+
+        Last Name:
+        <input type="text" name="lastName" value="<%= authorInfo[0].lastName %>">
+        <br>
+
+        DOB:
+        <input type="date" name="dob" value="<%= authorInfo[0].ISOdob %>">
+        <br>
+
+        DOD:
+        <input type="date" name="dod" value="<%= authorInfo[0].ISOdod %>">
+        <br>
+
+        <label>
+            Male: <input type="radio" name="sex" value="M" <%=authorInfo[0].sex==='M' ? 'checked' : '' %>>
+        </label>
+        <br>
+        <label>
+            Female: <input type="radio" name="sex" value="F" <%=authorInfo[0].sex==='F' ? 'checked' : '' %>>
+        </label>
+
+        <br>
+        <button type="submit">Submit</button>
+    </form>
+</body>
+
+</html>

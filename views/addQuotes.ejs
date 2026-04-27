@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add a quote</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body class="bg-light">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-10">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h1 class="card-title mb-3">Add a Quote</h1>
+                        <p class="text-muted mb-4">Submit a new quote and associate it with an author and category.</p>
+
+                        <form action="/addQuote" method="POST">
+                            <div class="mb-3">
+                                <label for="quote" class="form-label">Quote</label>
+                                <textarea id="quote" name="quote" class="form-control" rows="4" placeholder="Enter the quote here..."></textarea>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="authorId" class="form-label">Author</label>
+                                <select id="authorId" name="authorId" class="form-select">
+                                    <% for (let i of authors) { %>
+                                        <option value="<%= i.authorId %>"><%= i.firstName %> <%= i.lastName %></option>
+                                    <% } %>
+                                </select>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="category" class="form-label">Category</label>
+                                <select id="category" name="category" class="form-select">
+                                    <% for (let i of categories) { %>
+                                        <option value="<%= i.category %>"><%= i.category %></option>
+                                    <% } %>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-lg">Save Quote</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
